@@ -14,4 +14,4 @@
 
 
 /* NIJIN 静的サイト：スマホ・タブレットでは記事一覧の抜粋を出さない（WordPress のころと同じ） */
-@media (max-width: 959px) and (hover: none) { .p-postList__excerpt { display: none !important; } }
+@media (max-width: 959px) and (hover: none) { .p-postList__excerpt { display: none !important; } .-type-card .p-postList__title + .p-postList__excerpt + .p-postList__meta, .-type-list .p-postList__title + .p-postList__excerpt + .p-postList__meta { margin-top: .25em; } }

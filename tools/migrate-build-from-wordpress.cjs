@@ -80,7 +80,7 @@ report.assets = copied;
 // SWELL は、スマホ・タブレットには記事一覧の抜粋（p-postList__excerpt）を出さない（サーバーが端末で HTML を変えていた）。
 // 静的サイトは 1 つの HTML なので、同じ見た目を CSS で作る（何度動かしても 1 回だけ足す）。
 const childCss = path.join(SITE, 'wp-content', 'themes', 'swell_child', 'style.css');
-const SP_RULE = '\n/* NIJIN 静的サイト：スマホ・タブレットでは記事一覧の抜粋を出さない（WordPress のころと同じ） */\n@media (max-width: 959px) and (hover: none) { .p-postList__excerpt { display: none !important; } }\n';
+const SP_RULE = '\n/* NIJIN 静的サイト：スマホ・タブレットでは記事一覧の抜粋を出さない（WordPress のころと同じ） */\n@media (max-width: 959px) and (hover: none) { .p-postList__excerpt { display: none !important; } .-type-card .p-postList__title + .p-postList__excerpt + .p-postList__meta, .-type-list .p-postList__title + .p-postList__excerpt + .p-postList__meta { margin-top: .25em; } }\n';
 if (fs.existsSync(childCss)) { const c = fs.readFileSync(childCss, 'utf8'); if (!c.includes('NIJIN 静的サイト：スマホ')) fs.writeFileSync(childCss, c + SP_RULE); }
 
 // 転送の一覧（nginx）：WordPress が返していた転送・?p=番号・?page_id=番号
