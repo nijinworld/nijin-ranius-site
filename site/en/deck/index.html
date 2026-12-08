@@ -569,35 +569,34 @@ body, .l-wrapper, .l-content, #content { background: var(--rs-bg); }
 
 
 <div class="wp-block-group rs-formbox"><div class="wp-block-group__inner-container is-layout-constrained wp-block-group-is-layout-constrained">
-<div class="wpcf7 no-js" id="wpcf7-f162-p121-o1" lang="en-US" dir="ltr" data-wpcf7-id="162">
-<div class="screen-reader-response"><p role="status" aria-live="polite" aria-atomic="true"></p> <ul></ul></div>
-<form action="/en/deck/#wpcf7-f162-p121-o1" method="post" class="wpcf7-form init" aria-label="Contact form" novalidate="novalidate" data-status="init">
-<fieldset class="hidden-fields-container"><input type="hidden" name="_wpcf7" value="162" /><input type="hidden" name="_wpcf7_version" value="6.2.6" /><input type="hidden" name="_wpcf7_locale" value="en_US" /><input type="hidden" name="_wpcf7_unit_tag" value="wpcf7-f162-p121-o1" /><input type="hidden" name="_wpcf7_container_post" value="121" /><input type="hidden" name="_wpcf7_posted_data_hash" value="" />
-</fieldset>
-<div class="wpcf7-turnstile cf-turnstile" data-sitekey="0x4AAAAAAFCRrH5pQAtEC-iY" data-response-field-name="_wpcf7_turnstile_response"></div>
+<div class="wpcf7" id="wpcf7-f162-p121-o1" lang="en-US" dir="ltr" data-wpcf7-id="162">
+<form data-nj-form="ranius-deck" action="https://studio.nijin.app/api/public/company-contact" method="post" class="wpcf7-form init nj-api-form" aria-label="Contact form" novalidate="novalidate" data-status="init">
+<input type="hidden" name="form" value="ranius-deck"><input type="hidden" name="page" value="The deck – Ranius（ラニアス）｜学校に並ぶ、教育インフラ"><input type="hidden" name="lang" value="ja">
+<p class="nj-hp" style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+
 
 <div class="r-cf7">
 	<div class="r-cf7__grid">
-		<p class="r-cf7__f"><label>Name <span>*</span></label><span class="wpcf7-form-control-wrap" data-name="your-name"><input size="40" maxlength="80" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" autocomplete="name" aria-required="true" aria-invalid="false" value="" type="text" name="your-name" /></span>
+		<p class="r-cf7__f"><label>Name <span>*</span></label><span class="wpcf7-form-control-wrap" data-name="your-name"><input size="40" maxlength="80" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" autocomplete="name" aria-required="true" required aria-invalid="false" value="" type="text" name="your-name" /></span>
 		</p>
-		<p class="r-cf7__f"><label>Email <span>*</span></label><span class="wpcf7-form-control-wrap" data-name="your-email"><input size="40" maxlength="120" class="wpcf7-form-control wpcf7-email wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-email" autocomplete="email" aria-required="true" aria-invalid="false" value="" type="email" name="your-email" /></span>
+		<p class="r-cf7__f"><label>Email <span>*</span></label><span class="wpcf7-form-control-wrap" data-name="your-email"><input size="40" maxlength="120" class="wpcf7-form-control wpcf7-email wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-email" autocomplete="email" aria-required="true" required aria-invalid="false" value="" type="email" name="your-email" /></span>
 		</p>
-		<p class="r-cf7__f"><label>Organisation (company, university, body) <span>*</span></label><span class="wpcf7-form-control-wrap" data-name="dl-org"><input size="40" maxlength="120" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" autocomplete="organization" aria-required="true" aria-invalid="false" value="" type="text" name="dl-org" /></span>
+		<p class="r-cf7__f"><label>Organisation (company, university, body) <span>*</span></label><span class="wpcf7-form-control-wrap" data-name="dl-org"><input size="40" maxlength="120" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" autocomplete="organization" aria-required="true" required aria-invalid="false" value="" type="text" name="dl-org" /></span>
 		</p>
-		<p class="r-cf7__f"><label>Job title <span>*</span></label><span class="wpcf7-form-control-wrap" data-name="dl-title"><input size="40" maxlength="80" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" placeholder="e.g. Professor / CEO / Partner" value="" type="text" name="dl-title" /></span>
+		<p class="r-cf7__f"><label>Job title <span>*</span></label><span class="wpcf7-form-control-wrap" data-name="dl-title"><input size="40" maxlength="80" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" required aria-invalid="false" placeholder="e.g. Professor / CEO / Partner" value="" type="text" name="dl-title" /></span>
 		</p>
 	</div>
-	<p class="r-cf7__f r-cf7__f--wide"><label>You are <span>*</span></label><span class="wpcf7-form-control-wrap" data-name="dl-stance"><select class="wpcf7-form-control wpcf7-select wpcf7-validates-as-required" aria-required="true" aria-invalid="false" name="dl-stance"><option value="">&#8212;Please choose an option&#8212;</option><option value="University or research institute">University or research institute</option><option value="Investor (VC, angel)">Investor (VC, angel)</option><option value="School, government, public sector">School, government, public sector</option><option value="Company">Company</option><option value="Educator or classroom teacher">Educator or classroom teacher</option><option value="Engineer or AI">Engineer or AI</option><option value="Media">Media</option><option value="Other">Other</option></select></span>
+	<p class="r-cf7__f r-cf7__f--wide"><label>You are <span>*</span></label><span class="wpcf7-form-control-wrap" data-name="dl-stance"><select class="wpcf7-form-control wpcf7-select wpcf7-validates-as-required" aria-required="true" required aria-invalid="false" name="dl-stance"><option value="">&#8212;Please choose an option&#8212;</option><option value="University or research institute">University or research institute</option><option value="Investor (VC, angel)">Investor (VC, angel)</option><option value="School, government, public sector">School, government, public sector</option><option value="Company">Company</option><option value="Educator or classroom teacher">Educator or classroom teacher</option><option value="Engineer or AI">Engineer or AI</option><option value="Media">Media</option><option value="Other">Other</option></select></span>
 	</p>
 	<p class="r-cf7__f r-cf7__f--wide"><label>Interested in (any)</label><span class="wpcf7-form-control-wrap" data-name="dl-interest"><span class="wpcf7-form-control wpcf7-checkbox"><span class="wpcf7-list-item first"><label><input type="checkbox" name="dl-interest[]" value="Research collaboration" /><span class="wpcf7-list-item-label">Research collaboration</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="dl-interest[]" value="Investment" /><span class="wpcf7-list-item-label">Investment</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="dl-interest[]" value="Partnership" /><span class="wpcf7-list-item-label">Partnership</span></label></span><span class="wpcf7-list-item"><label><input type="checkbox" name="dl-interest[]" value="Roles and pro bono" /><span class="wpcf7-list-item-label">Roles and pro bono</span></label></span><span class="wpcf7-list-item last"><label><input type="checkbox" name="dl-interest[]" value="Ranius community" /><span class="wpcf7-list-item-label">Ranius community</span></label></span></span></span>
 	</p>
 	<p class="r-cf7__f r-cf7__f--wide"><label>Anything to add (optional)</label><span class="wpcf7-form-control-wrap" data-name="dl-message"><textarea cols="40" rows="3" maxlength="2000" class="wpcf7-form-control wpcf7-textarea" aria-invalid="false" name="dl-message"></textarea></span>
 	</p>
-	<p class="r-cf7__privacy"><span class="wpcf7-form-control-wrap" data-name="dl-accept"><span class="wpcf7-form-control wpcf7-acceptance"><span class="wpcf7-list-item"><label><input type="checkbox" name="dl-accept" value="1" aria-invalid="false" /><span class="wpcf7-list-item-label">We use what you send only to deliver the deck and to contact you from Ranius / NIJIN Inc. We never pass it to third parties.</span></label></span></span></span>
+	<p class="r-cf7__privacy"><span class="wpcf7-form-control-wrap" data-name="dl-accept"><span class="wpcf7-form-control wpcf7-acceptance"><span class="wpcf7-list-item"><label><input type="checkbox" required name="dl-accept" value="1" aria-invalid="false" /><span class="wpcf7-list-item-label">We use what you send only to deliver the deck and to contact you from Ranius / NIJIN Inc. We never pass it to third parties.</span></label></span></span></span>
 	</p>
-	<p class="r-cf7__submit"><input class="wpcf7-form-control wpcf7-submit has-spinner" type="submit" value="Send me the deck" />
+	<p class="r-cf7__submit"><button class="wpcf7-form-control wpcf7-submit" type="submit">Send me the deck</button>
 	</p>
-</div><div class="wpcf7-response-output" aria-hidden="true"></div>
+</div><div class="wpcf7-response-output nj-result" role="status" aria-live="polite" hidden></div>
 </form>
 </div>
 
@@ -663,11 +662,6 @@ var swellVars = {"siteUrl":"https://ranius.nijin.co.jp/","restUrl":"","ajaxUrl":
 wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
 //# sourceURL=wp-i18n-js-after
 </script>
-<script data-wp-strategy="async" id="cloudflare-turnstile-js" src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
-<script id="cloudflare-turnstile-js-after">
-document.addEventListener( 'wpcf7submit', e => turnstile.reset() );
-//# sourceURL=cloudflare-turnstile-js-after
-</script>
 <script id="swell_lazysizes-js" src="/wp-content/themes/swell/assets/js/plugins/lazysizes.min.js?ver=5.3.1"></script>
 <script id="swell_set_fix_header-js" src="/wp-content/themes/swell/build/js/front/set_fix_header.min.js?ver=2.19.0"></script>
 <script id="swell_luminous-js" src="/wp-content/themes/swell/assets/js/plugins/luminous.min.js?ver=2.19.0"></script>
@@ -680,4 +674,5 @@ var swlLuminousVars = {"postImg":"1"};
 <!-- JSON-LD @SWELL -->
 <script type="application/ld+json">{"@context": "https://schema.org","@graph": [{"@type":"Organization","@id":"https:\/\/ranius.nijin.co.jp\/#organization","name":"Ranius（ラニアス）｜学校に並ぶ、教育インフラ","url":"https:\/\/ranius.nijin.co.jp\/","logo":{"@type":"ImageObject","url":"https:\/\/ranius.nijin.co.jp\/wp-content\/uploads\/2026\/08\/ranius_logo_head@3x.png","width":606,"height":174}},{"@type":"WebSite","@id":"https:\/\/ranius.nijin.co.jp\/#website","url":"https:\/\/ranius.nijin.co.jp\/","name":"Ranius（ラニアス）｜学校に並ぶ、教育インフラ"},{"@type":"WebPage","@id":"https:\/\/ranius.nijin.co.jp\/en\/deck\/","url":"https:\/\/ranius.nijin.co.jp\/en\/deck\/","name":"The deck","description":"What Ranius is · Research · For investors · Partners &amp; roles · The deck · Contact · 日本語 Download the deck Education infrastructurethat stands alongside schools. The latest Ranius Project deck (September 2026, 14 pages). Every figure is sourced. Get the deck A look inside Here is what you will ge","isPartOf":{"@id":"https:\/\/ranius.nijin.co.jp\/#website"}},{"@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/ranius.nijin.co.jp\/en\/deck\/"},"headline":"The deck","image":{"@type":"ImageObject","url":"https:\/\/ranius.nijin.co.jp\/wp-content\/uploads\/2026\/09\/ranius-deck-p01.jpg"},"datePublished":"2026-09-24T18:25:38+0900","dateModified":"2026-09-24T21:57:14+0900","author":{"@type":"Person","@id":"https:\/\/ranius.nijin.co.jp\/en\/deck\/#author","name":"Ranius チーム","url":"https:\/\/ranius.nijin.co.jp\/"},"publisher":{"@id":"https:\/\/ranius.nijin.co.jp\/#organization"}},{"@type":"BreadcrumbList","@id":"https:\/\/ranius.nijin.co.jp\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https:\/\/ranius.nijin.co.jp\/en\/","name":"Education infrastructure that stands beside school"}}]}]}</script>
 <!-- / JSON-LD @SWELL -->
+<script src="/assets/nj-forms.js" defer></script>
 </body></html>

@@ -12,3 +12,6 @@
     License URI: http://www.gnu.org/licenses/gpl.html
 */
 
+
+/* NIJIN 静的サイト：スマホ・タブレットでは記事一覧の抜粋を出さない（WordPress のころと同じ） */
+@media (max-width: 959px) and (hover: none) { .p-postList__excerpt { display: none !important; } }

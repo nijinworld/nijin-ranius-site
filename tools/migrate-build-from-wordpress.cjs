@@ -45,6 +45,8 @@ function transform(h) {
     });
   });
   h = reRep(h, new RegExp('url\\(([\'"]?)https?://' + H + '/', 'g'), 'url($1/', 'relative-css');
+  // 5) 会社の採用ページ（nijin.co.jp/recruit/…）は recruit.nijin.co.jp へ（2026-12-08 採用の WordPress を消した）
+  h = require(require('path').join(__dirname, 'fix-recruit-links.cjs')).fix(h);
   return h;
 }
 
@@ -75,6 +77,11 @@ for (const f of walk(path.join(RAW, 'assets'))) {
   copied++;
 }
 report.assets = copied;
+// SWELL は、スマホ・タブレットには記事一覧の抜粋（p-postList__excerpt）を出さない（サーバーが端末で HTML を変えていた）。
+// 静的サイトは 1 つの HTML なので、同じ見た目を CSS で作る（何度動かしても 1 回だけ足す）。
+const childCss = path.join(SITE, 'wp-content', 'themes', 'swell_child', 'style.css');
+const SP_RULE = '\n/* NIJIN 静的サイト：スマホ・タブレットでは記事一覧の抜粋を出さない（WordPress のころと同じ） */\n@media (max-width: 959px) and (hover: none) { .p-postList__excerpt { display: none !important; } }\n';
+if (fs.existsSync(childCss)) { const c = fs.readFileSync(childCss, 'utf8'); if (!c.includes('NIJIN 静的サイト：スマホ')) fs.writeFileSync(childCss, c + SP_RULE); }
 
 // 転送の一覧（nginx）：WordPress が返していた転送・?p=番号・?page_id=番号
 const lines = [];

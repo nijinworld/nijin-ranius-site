@@ -28,7 +28,6 @@ Ranius のサイトです。2026年12月に WordPress（Xserver）から、こ�
 ## 引っ越しのあいだ（WordPress がまだ残っているあいだ）
 WordPress に新しい記事が出たら、もう一度まるごと写せます（ドメインを Cloud Run に向けたあとは使えません）：
 ```
-node tools/migrate-crawl-wordpress.cjs <ホスト名> <一時フォルダ>
-node tools/migrate-build-from-wordpress.cjs <ホスト名> <一時フォルダ> .
-node tools/gen-sitemap.cjs && node tools/check-site.cjs
+node tools/sync-from-wordpress.cjs
 ```
+写す → 静的サイトに作り変え → サイトマップ → 点検、まで 1 回で動きます（問い合わせフォームは写したあと `node tools/cf7-to-api.cjs site 61=ranius-contact,62=ranius-contact,161=ranius-deck,162=ranius-deck` でもう一度つなぎかえる）。
