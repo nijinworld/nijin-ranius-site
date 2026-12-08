@@ -36,5 +36,7 @@ steps:
           --port=8080 --cpu=1 --memory=512Mi --concurrency=200 \
           --min-instances=0 --max-instances=3 \
           --revision-suffix=${_TAG} $extra
+        # 流れ先が前の版に名指しで固定されていても、この版を 100% にする（2026-12-08）
+        if [ "${_TRAFFIC}" != "none" ]; then gcloud run services update-traffic nijin-ranius-site --region=asia-northeast1 --to-revisions=nijin-ranius-site-${_TAG}=100; fi
 images:
   - asia-northeast1-docker.pkg.dev/nijin-ai-teacher-training/nijin/ranius-site:${_TAG}
