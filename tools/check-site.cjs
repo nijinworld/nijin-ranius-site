@@ -46,6 +46,12 @@ for (const f of files.filter(f => f.endsWith('.html'))) {
   for (const m of h.matchAll(/\b(?:srcset|data-srcset)=["']([^"']+)["']/g)) {
     for (const part of m[1].split(',')) { const u = part.trim().split(/\s+/)[0]; if (u.startsWith('/') && !u.startsWith('//') && !resolves(u)) add('画像切れ（srcset）', rel, u); }
   }
+  // ほかの NIJIN のサイト（*.nijin.co.jp）の WordPress の画像を直に使わない（WordPress を消すと切れる。2026-12-08 に起業塾で起きた）。
+  // 見つかったら：画像を site/images/ext/<ホスト>/wp-content/… に置いて node tools/after-sync-localize-ext-images.cjs
+  const self = HOST.replace(/^https?:\/\//, '');
+  for (const m of h.matchAll(/(?:https?:)?(?:\/\/|\\\/\\\/)((?:[a-z0-9-]+\.)?nijin\.co\.jp)(?:\/|\\\/)wp-content(?:\/|\\\/)[^"'\s)<>,]+?\.(?:jpe?g|png|webp|gif|svg)/g)) {
+    if (m[1] !== self) add('ほかのサイトの WordPress の画像を直に使っている', rel, m[0].replace(/\\\//g, '/'));
+  }
 }
 let bad = 0;
 for (const [kind, list] of Object.entries(problems)) {
