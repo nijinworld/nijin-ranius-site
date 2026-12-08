@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path');
 const SITE = path.join(__dirname, '..', 'site');
 const SELF = (fs.readFileSync(path.join(__dirname, 'check-site.cjs'), 'utf8').match(/const HOST = 'https:\/\/([^']+)'/) || [])[1];
-const HOSTS = ['nijin.co.jp', 'highschool.nijin.co.jp', 'project.nijin.co.jp', 'tomodachi-japan.nijin.co.jp', 'allhappy.nijin.co.jp', 'ranius.nijin.co.jp', 'kigyojuku.nijin.co.jp'].filter(h => h !== SELF);
+const HOSTS = ['nijin.co.jp', 'academy.nijin.co.jp', 'highschool.nijin.co.jp', 'project.nijin.co.jp', 'tomodachi-japan.nijin.co.jp', 'allhappy.nijin.co.jp', 'ranius.nijin.co.jp', 'kigyojuku.nijin.co.jp'].filter(h => h !== SELF);
 // 写しが無く、もとのサイトでも消えた画像の置きかえ（ある場合だけ書く）
 const SUBST = {
   // 2024/logo.png は WordPress のころから無い（構造化データの logo だけ）→ NIJIN のロゴ
