@@ -11,7 +11,8 @@ function convert(h, FORMS) {
   const title = ((h.match(/<title>([^<]*)<\/title>/) || [])[1] || '').trim()
     .replace(/&#(\d+);/g, (m, c) => String.fromCodePoint(Number(c))).replace(/&#x([0-9a-f]+);/gi, (m, c) => String.fromCodePoint(parseInt(c, 16)))
     .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-  const lang = ((h.match(/<html[^>]*\blang="([^"]+)"/) || [])[1] || 'ja');
+  // 英語のページも <html lang="ja"> のまま（WordPress のテーマのまま）なので、住所（canonical が /en/）で決める（2026-12-09：英語のページから送ると日本語あつかいになっていた）
+  const lang = /<link rel=["']canonical["'] href=["'][^"']*\/en\//.test(h) ? 'en' : ((h.match(/<html[^>]*\blang="([^"]+)"/) || [])[1] || 'ja');
   let pos = 0, out = '';
   for (;;) {
     const start = h.indexOf('<div class="wpcf7 ', pos);
