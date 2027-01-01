@@ -33,5 +33,5 @@
 1. AI がブランチを作って直し、PR を出す
 2. 確認用のページ（Cloud Run のタグ付きの住所）を作る：`gcloud builds submit --region=global --config=cloudbuild.yaml --substitutions=_TAG=<commitの先頭8文字>,_TRAFFIC=none,_PREVIEW=pr-<番号> .`
 3. 担当のリーダーが確認用のページを見て、PR を承認してマージ
-4. main に入ったら `gcloud builds submit --region=global --config=cloudbuild.yaml --substitutions=_TAG=<commitの先頭8文字> .` で ranius.nijin.co.jp に出る（Cloud Run：nijin-ranius-site・プロジェクト nijin-ai-teacher-training・asia-northeast1）
+4. main に入ると、GitHub の自動処理（Actions の release）がチェックして本番に出す（10 分ほど。Cloud Run：nijin-ranius-site）。手で `gcloud builds submit` はしない（二重になる）。Actions が緑なら公開ずみ、赤なら本番は前のまま。赤のときは AI に「Actions の release が赤です。直して」と頼む
 5. ビルドの機械は E2_HIGHCPU_16 以下。同じ commit を2回ビルドしない（出す前に `gcloud artifacts docker images describe asia-northeast1-docker.pkg.dev/nijin-ai-teacher-training/nijin/ranius-site:<タグ>` で画像があるか見る）。
