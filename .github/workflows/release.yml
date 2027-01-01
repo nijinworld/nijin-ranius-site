@@ -1,0 +1,60 @@
+# main に記事やページ（site/・nginx/ など）が入ったら、本番（Cloud Run：nijin-ranius-site）に自動で出す（2027-01-01 校長「すべてのサイトをマージしたらすぐ本番に出る形に」）。
+# 中身は cloudbuild.yaml（機械 E2_MEDIUM・同じ commit は 1 回だけ）。最後に流れ先が 100% この commit の版かを確かめる。
+# 鍵は Google Cloud の Workload Identity（github / nijin-sites）。鍵ファイルは置かない。
+name: release
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'nginx/**', 'Dockerfile', 'cloudbuild.yaml', '.github/workflows/release.yml']
+  workflow_dispatch:
+concurrency:
+  group: release
+  cancel-in-progress: false
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/391670858564/locations/global/workloadIdentityPools/github/providers/nijin-sites
+          service_account: site-release@nijin-ai-teacher-training.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: 出す（同じ commit がもう 100% なら何もしない）
+        run: |
+          set -e
+          P=nijin-ai-teacher-training; SVC=nijin-ranius-site; TAG=${GITHUB_SHA::8}
+          now=$(gcloud run services describe $SVC --region=asia-northeast1 --project=$P --format=json | jq -r '.status.traffic[] | select(.percent==100) | .revisionName')
+          if [ "$now" = "$SVC-$TAG" ]; then echo "もう出ています（$SVC-$TAG が 100%）"; exit 0; fi
+          SRC=gs://nijin-ai-teacher-training-sites-src/source/ranius-$GITHUB_SHA.tgz
+          tar --exclude=.git -czf /tmp/src.tgz .
+          gcloud storage cp /tmp/src.tgz $SRC
+          # gcloud builds submit は既定の置き場も読みに行くので、Cloud Build の API を直接呼ぶ（置き場を読む権限は付けない）
+          OBJ=${SRC#gs://nijin-ai-teacher-training-sites-src/}
+          python3 - "$OBJ" "$TAG" > /tmp/build.json <<'PY'
+          import json, sys, yaml
+          c = yaml.safe_load(open("cloudbuild.yaml"))
+          c["source"] = {"storageSource": {"bucket": "nijin-ai-teacher-training-sites-src", "object": sys.argv[1]}}
+          c.setdefault("substitutions", {})["_TAG"] = sys.argv[2]
+          print(json.dumps(c))
+          PY
+          TOKEN=$(gcloud auth print-access-token)
+          API=https://cloudbuild.googleapis.com/v1/projects/$P/locations/global/builds
+          ID=$(curl -sf -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d @/tmp/build.json $API | jq -r .metadata.build.id)
+          echo "ビルド $ID"
+          for i in $(seq 1 180); do
+            ST=$(curl -sf -H "Authorization: Bearer $(gcloud auth print-access-token)" $API/$ID | jq -r .status)
+            case $ST in SUCCESS) echo "ビルド成功"; break;; FAILURE|INTERNAL_ERROR|TIMEOUT|CANCELLED|EXPIRED) echo "ビルド失敗：$ST"; exit 1;; esac
+            sleep 10
+          done
+          [ "$ST" = SUCCESS ]
+      - name: 確かめる（流れ先が 100% この版か）
+        run: |
+          P=nijin-ai-teacher-training; SVC=nijin-ranius-site; TAG=${GITHUB_SHA::8}
+          now=$(gcloud run services describe $SVC --region=asia-northeast1 --project=$P --format=json | jq -r '.status.traffic[] | select(.percent==100) | .revisionName')
+          echo "流れ先：$now"
+          [ "$now" = "$SVC-$TAG" ]
